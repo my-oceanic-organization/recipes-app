@@ -17,7 +17,20 @@ RUN apk add --no-cache openssl
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
-COPY --from=deps /app/node_modules ./node_modules
+# For now, also copy dependencies and files needed for DB initialization
+COPY --from=deps /app/node_modules/.bin ./node_modules/.bin
+COPY --from=deps /app/node_modules/@cspotcode/source-map-support ./node_modules/@cspotcode/source-map-support
+COPY --from=deps /app/node_modules/@jridgewell ./node_modules/@jridgewell
+COPY --from=deps /app/node_modules/@prisma ./node_modules/@prisma
+COPY --from=deps /app/node_modules/@tsconfig ./node_modules/@tsconfig
+COPY --from=deps /app/node_modules/@types/node ./node_modules/@types/node
+COPY --from=deps /app/node_modules/arg ./node_modules/arg
+COPY --from=deps /app/node_modules/csv-parse ./node_modules/csv-parse
+COPY --from=deps /app/node_modules/make-error ./node_modules/make-error
+COPY --from=deps /app/node_modules/prisma ./node_modules/prisma
+COPY --from=deps /app/node_modules/ts-node ./node_modules/ts-node
+COPY --from=deps /app/node_modules/typescript ./node_modules/typescript
+COPY --from=deps /app/node_modules/yn ./node_modules/yn
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/recipes.csv ./
 COPY package*.json ./
