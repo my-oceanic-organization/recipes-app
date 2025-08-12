@@ -3,7 +3,7 @@ FROM node:18-alpine AS base
 FROM base AS deps
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 FROM base AS builder
 WORKDIR /app
@@ -17,9 +17,13 @@ RUN apk add --no-cache openssl
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/recipes.csv ./
+COPY package*.json ./
 
 # Expose the port the app runs on
 EXPOSE 3000
 
 # Set the command to run the application
-CMD ["node", "server.js"]
+CMD ["sh", "-c", "npm run reset-db && npm run seed && node server.js"]
