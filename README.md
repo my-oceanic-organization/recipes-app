@@ -28,7 +28,7 @@ Get free Aiven for PostgreSQL and Aiven for Caching from [Aiven](https://console
 
 Congratulations you can now start developing. The page reloads automatically as you make changes.
 
-## Useful commands for development
+### Useful commands for development
 
 - Reset the database: `npm run reset-db`
 - Run the development server: `npm run dev`
@@ -48,6 +48,8 @@ Congratulations you can now start developing. The page reloads automatically as 
   ```
 
 ## Running in production
+
+⚠️ **Currently the app always resets and seeds the DB every time the container starts.** This is just to make the demoing easier. Be careful which Postgres instance you are pointing this app to.
 
 - Set `DATABASE_URL` and `REDIS_URI` environment variables (copy-paste from Aiven Console)
 - Map the container port 3000 to something publicly accessible
