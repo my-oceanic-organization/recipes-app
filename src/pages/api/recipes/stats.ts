@@ -48,7 +48,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         isRedisAvailable,
         fromCache,
       });
-    } catch {
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to load recipe stats. Original error:', e);
       res.status(500).json({ message: 'Failed to load recipe stats.' });
     }
 

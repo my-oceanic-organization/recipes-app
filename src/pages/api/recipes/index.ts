@@ -54,7 +54,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       });
 
       return;
-    } catch {
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to load recipes. Original error:', e);
       res.status(500).json({ message: 'Failed to load recipes.' });
       return;
     }

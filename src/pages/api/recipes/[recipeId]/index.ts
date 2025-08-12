@@ -21,7 +21,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       }
 
       return;
-    } catch {
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to fetch recipe. Original error:', e);
       res.status(500).json({ message: 'Failed to fetch recipe.' });
       return;
     }
@@ -59,7 +61,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
       res.json(recipe);
       return;
-    } catch {
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to update recipe. Original error:', e);
       res.status(500).json({ message: 'Failed to update recipe.' });
       return;
     }
