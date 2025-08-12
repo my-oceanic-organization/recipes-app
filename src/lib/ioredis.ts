@@ -1,28 +1,28 @@
 import { Redis } from 'ioredis';
 
-const REDIS_URI = process.env.REDIS_URI;
+const VALKEY_URL = process.env.VALKEY_URL;
 
-const createRedisInstance = () => {
-  if (!REDIS_URI) {
+const createValkeyInstance = () => {
+  if (!VALKEY_URL) {
     // eslint-disable-next-line no-console
-    console.warn('Missing REDIS_URI environment variable. Results will not be cached.');
+    console.warn('Missing VALKEY_URL environment variable. Results will not be cached.');
     return;
   }
 
-  const redis = new Redis(REDIS_URI, {
+  const redis = new Redis(VALKEY_URL, {
     retryStrategy: () => null, // If connection fails, let's not try to reconnect automatically and spam errors.
   });
 
   redis.on('error', () => {
     // eslint-disable-next-line no-console
     console.warn(
-      'Creating Redis instance failed. Results will not cached. Make sure your REDIS_URI environment variable points to a running Aiven for Caching instance and restart your application.',
+      'Creating Valkey instance failed. Results will not cached. Make sure your VALKEY_URL environment variable points to a running Aiven for Caching instance and restart your application.',
     );
   });
 
   return redis;
 };
 
-const redis = createRedisInstance();
+const valkey = createValkeyInstance();
 
-export default redis;
+export default valkey;

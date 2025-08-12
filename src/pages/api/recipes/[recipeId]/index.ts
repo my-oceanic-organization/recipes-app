@@ -3,7 +3,7 @@ import { Recipe } from '@prisma/client';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 import { REDIS_RECIPE_STATS_KEY } from '@/constants';
-import redis from '@/lib/ioredis';
+import valkey from '@/lib/ioredis';
 import prisma, { calculateLikedStats, calculateTotalStats } from '@/lib/prisma';
 import { ErrorResponse } from '@/types';
 
@@ -40,8 +40,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
       });
 
       // If redis instance is available, update the cache for liked stats.
-      if (redis?.status === 'ready' || redis?.status === 'connecting') {
-        const recipeStatsCache = await redis.get(REDIS_RECIPE_STATS_KEY);
+      if (valkey?.status === 'ready' || valkey?.status === 'connecting') {
+        const recipeStatsCache = await valkey.get(REDIS_RECIPE_STATS_KEY);
         let totalStats;
 
         if (recipeStatsCache) {
@@ -52,7 +52,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
         const likedStats = await calculateLikedStats();
 
-        await redis.set(REDIS_RECIPE_STATS_KEY, JSON.stringify({ totalStats, likedStats }));
+        await valkey.set(REDIS_RECIPE_STATS_KEY, JSON.stringify({ totalStats, likedStats }));
       }
 
       if (!recipe) {

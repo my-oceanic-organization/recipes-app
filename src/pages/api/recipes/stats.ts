@@ -1,34 +1,34 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 import { REDIS_RECIPE_STATS_KEY } from '@/constants';
-import redis from '@/lib/ioredis';
+import valkey from '@/lib/ioredis';
 import { calculateLikedStats, calculateTotalStats } from '@/lib/prisma';
 import { ErrorResponse, RecipeStatsResponse } from '@/types';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse<ErrorResponse | RecipeStatsResponse>) {
   if (req.method === 'GET') {
     const startTime = process.hrtime();
-    const useRedis = req.query.useRedis === 'true';
+    const useValkey = req.query.useRedis === 'true';
 
     let totalStats: Awaited<ReturnType<typeof calculateTotalStats>>;
     let likedStats: Awaited<ReturnType<typeof calculateLikedStats>>;
     let endToEndRetrievalTimeMs;
     let fromCache = false;
 
-    const isRedisAvailable = redis?.status === 'ready' || redis?.status === 'connecting';
+    const isValkeyAvailable = valkey?.status === 'ready' || valkey?.status === 'connecting';
 
     try {
       /*
        * If Redis is available and enabled, retrieve cache for recipe stats and update the cache if it has not been populated.
        * Sometimes the redis instance might have a status of "connecting", which still allows querying the database.
        */
-      if (redis && useRedis && isRedisAvailable) {
-        const cache = await redis.get(REDIS_RECIPE_STATS_KEY);
+      if (valkey && useValkey && isValkeyAvailable) {
+        const cache = await valkey.get(REDIS_RECIPE_STATS_KEY);
         if (!cache) {
           totalStats = await calculateTotalStats();
           likedStats = await calculateLikedStats();
 
-          await redis.set(REDIS_RECIPE_STATS_KEY, JSON.stringify({ totalStats, likedStats }));
+          await valkey.set(REDIS_RECIPE_STATS_KEY, JSON.stringify({ totalStats, likedStats }));
         } else {
           ({ totalStats, likedStats } = JSON.parse(cache));
           fromCache = true;
@@ -45,7 +45,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
         total: { ...totalStats },
         liked: { ...likedStats },
         endToEndRetrievalTimeMs,
-        isRedisAvailable,
+        isRedisAvailable: isValkeyAvailable,
         fromCache,
       });
     } catch (e) {

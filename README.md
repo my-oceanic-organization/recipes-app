@@ -20,7 +20,7 @@ Get free Aiven for PostgreSQL and Aiven for Caching from [Aiven](https://console
 ## Development setup
 
 - Install Node version 18
-- Copy [.env.template](.env.template) as .env and set DATABASE_URL and REDIS_URI
+- Copy [.env.template](.env.template) as .env and set DATABASE_URL and VALKEY_URL
 - Install the packages: `npm ci`
 - Setup the database by running: `npm run reset-db`
 - Start the development server: `npm run dev`
@@ -44,14 +44,14 @@ Congratulations you can now start developing. The page reloads automatically as 
   ```
 - Run container:
   ```sh
-  podman run -e DATABASE_URL="<copy-paste from your Aiven Console>" -e REDIS_URI="<copy-paste from your Aiven Console>" -p <pick some port>:3000 <the image ID from the previous command>
+  podman run -e DATABASE_URL="<copy-paste from your Aiven Console>" -e VALKEY_URL="<copy-paste from your Aiven Console>" -p <pick some port>:3000 <the image ID from the previous command>
   ```
 
 ## Running in production
 
 ⚠️ **Currently the app always resets and seeds the DB every time the container starts.** This is just to make the demoing easier. Be careful which Postgres instance you are pointing this app to.
 
-- Set `DATABASE_URL` and `REDIS_URI` environment variables (copy-paste from Aiven Console)
+- Set `DATABASE_URL` and `VALKEY_URL` environment variables (copy-paste from Aiven Console)
 - Map the container port 3000 to something publicly accessible
 
 Licenses
