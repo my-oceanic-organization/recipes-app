@@ -1,4 +1,4 @@
-Recipy library
+Recipe library
 ======================
 
 Free quickstart recipe libary app using [Next.js](https://nextjs.org/), [Prisma](https://www.prisma.io/) and [Aiven](https://aiven.io). Recipe data is from [kaggle](https://www.kaggle.com/datasets/thedevastator/better-recipes-for-a-better-life).
@@ -34,6 +34,23 @@ Congratulations you can now start developing. The page reloads automatically as 
 - Run the development server: `npm run dev`
 - Run eslint: `npm run eslint`
 - Run prettier format: `npm run format`
+
+## Testing production build locally
+
+- Install Podman or Docker (Desktop)
+- Build image:
+  ```sh
+  podman build .
+  ```
+- Run container:
+  ```sh
+  podman run -e DATABASE_URL="<copy-paste from your Aiven Console>" -e REDIS_URI="<copy-paste from your Aiven Console>" -p <pick some port>:3000 <the image ID from the previous command>
+  ```
+
+## Running in production
+
+- Set `DATABASE_URL` and `REDIS_URI` environment variables (copy-paste from Aiven Console)
+- Map the container port 3000 to something publicly accessible
 
 Licenses
 ============
