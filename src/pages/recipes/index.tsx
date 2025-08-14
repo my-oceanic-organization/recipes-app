@@ -59,11 +59,11 @@ export default function Recipes() {
               {recipeStatsData?.isRedisAvailable && (
                 <Box minWidth="fit">
                   <Switch
-                    caption="Get statistics faster with Aiven for Caching"
+                    caption="Get statistics faster with Aiven for Valkey™"
                     onChange={() => setUseRedis(!useRedis)}
                     checked={useRedis}
                   >
-                    Enable Aiven for Caching
+                    Enable Aiven for Valkey™
                   </Switch>
                 </Box>
               )}
@@ -120,16 +120,16 @@ const getStatisticsInfo = (stats: RecipeStatsResponse | undefined, useRedis: boo
   const endToEndRetrievalTime = `${stats?.endToEndRetrievalTimeMs ?? '??'}ms. ${endToEndInfo}`;
 
   if (!stats?.isRedisAvailable) {
-    return `Recipe statistics retrieved from Aiven for PostgreSQL® database in ${endToEndRetrievalTime}. To get cached results using Aiven for Caching, please follow the instructions to set up your Aiven for Caching instance.`;
+    return `Recipe statistics retrieved from Aiven for PostgreSQL® database in ${endToEndRetrievalTime}. To get cached results using Aiven for Valkey™, please follow the instructions to set up your Aiven for Valkey™ instance.`;
   }
 
   if (useRedis) {
     if (stats.fromCache) {
-      return `Recipe statistics cached in Aiven for Caching, retrieved in ${endToEndRetrievalTime}.`;
+      return `Recipe statistics cached in Aiven for Valkey™, retrieved in ${endToEndRetrievalTime}.`;
     }
 
-    return `Recipe statistics retrieved from Aiven for PostgreSQL® database in ${endToEndRetrievalTime}. Results are now cached to Aiven for Caching.`;
+    return `Recipe statistics retrieved from Aiven for PostgreSQL® database in ${endToEndRetrievalTime}. Results are now cached to Aiven for Valkey™.`;
   }
 
-  return `Recipe statistics retrieved from Aiven for PostgreSQL® database in ${endToEndRetrievalTime}. To get cached results using Aiven for Caching, please enable it.`;
+  return `Recipe statistics retrieved from Aiven for PostgreSQL® database in ${endToEndRetrievalTime}. To get cached results using Aiven for Valkey™, please enable it.`;
 };

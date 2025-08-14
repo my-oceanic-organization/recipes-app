@@ -16,7 +16,7 @@ const createValkeyInstance = () => {
   redis.on('error', () => {
     // eslint-disable-next-line no-console
     console.warn(
-      'Creating Valkey instance failed. Results will not cached. Make sure your VALKEY_URL environment variable points to a running Aiven for Caching instance and restart your application.',
+      'Creating Valkey instance failed. Results will not cached. Make sure your VALKEY_URL environment variable points to a running Aiven for Valkey™ instance and restart your application.',
     );
   });
 
